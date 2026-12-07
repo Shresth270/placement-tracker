@@ -4,9 +4,11 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { env } from './config/env.js';
 import healthRoutes from './routes/health.routes.js';
+import ingestRoutes from './routes/ingest.routes.js';
 
 const app = express();
 
+app.use('/api/ingest', ingestRoutes);
 app.use(helmet());
 app.use(cors({ origin: env.CLIENT_URL === '*' ? true : env.CLIENT_URL }));
 app.use(express.json({ limit: '1mb' }));

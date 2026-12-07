@@ -1,22 +1,29 @@
 import mongoose from 'mongoose';
 
+// A schema describes the shape of one document (like a struct in C++)
 const rawMailSchema = new mongoose.Schema(
   {
     messageId: { type: String, required: true, unique: true },
-    subject: { type: String, default: '' },
-    from: { type: String, default: '' },
-    receivedAt: { type: Date, required: true },
-    bodyText: { type: String, default: '' },
-    bodyHtml: { type: String, default: '' },
-    status: {
+    imapUid: Number,
+    from: { name: String, address: String },
+    to: [String],
+    subject: String,
+    date: Date,
+    textBody: String,
+    htmlBody: String,
+    attachments: [
+      { filename: String, contentType: String, size: Number },
+    ],
+    extractionStatus: {
       type: String,
-      enum: ['pending', 'processed', 'failed', 'ignored'],
-      default: 'pending',
-      index: true,
+      enum: ['new', 'extracted', 'needs_review', 'failed', 'ignored'],
+      default: 'new',
     },
-    processingError: { type: String, default: '' },
+    extractionError: String,
   },
   { timestamps: true }
 );
 
-export default mongoose.model('RawMail', rawMailSchema);
+const RawMail = mongoose.model('RawMail', rawMailSchema);
+
+export default RawMail;
