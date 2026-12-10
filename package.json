@@ -4,9 +4,18 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "browse": "node src/scripts/browseMails.js",
+    "report": "node src/scripts/reportExtraction.js",
+    "dates": "node src/scripts/dateRange.js",
+    "clean": "node src/scripts/cleanPrivateMails.js",
+    "extract": "node src/scripts/extractOnce.js",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "test:extract": "node src/scripts/testExtract.js samples.txt",
+    "test": "node --test",
+    "verify": "node src/scripts/verify.js",
     "ingest": "node src/scripts/ingestOnce.js",
     "start": "node src/server.js",
+    "classify": "node src/scripts/classifyStored.js",
     "dev": "nodemon src/server.js"
   },
   "keywords": [],
@@ -14,6 +23,8 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "chrono-node": "^2.10.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

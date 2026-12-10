@@ -19,4 +19,6 @@ export const env = {
   INGEST_SINCE_DAYS: Number(process.env.INGEST_SINCE_DAYS),
   INGEST_CRON: process.env.INGEST_CRON,
   INGEST_SECRET: process.env.INGEST_SECRET,
+  ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+  ANTHROPIC_MODEL: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
 };

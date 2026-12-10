@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import imapflow from "imapflow";
 import mailparser from "mailparser";
+import { classifySubject } from "../utils/mailFilter.js";
 import RawMail from "../models/RawMail.js";
 import { env } from "../config/env.js";
 
@@ -117,6 +118,21 @@ async function saveOneMail(client, uid, stats) {
       htmlBody = parsed.html;
     }
 
+    // Decide the category from the subject
+    let category = classifySubject(parsed.subject);
+    let extractionStatus = "new";
+    let ignoreReason = "";
+
+    if (category === "private") {
+      // OTP or security alert: do not keep the content
+      extractionStatus = "ignored";
+      ignoreReason = "OTP or security alert mail";
+      textBody = "";
+      htmlBody = "";
+    } else if (category === "other") {
+      extractionStatus = "ignored";
+      ignoreReason = "Not a placement or internship mail";
+    }
     // Build the document and save it
     const doc = {
       messageId: messageId,
@@ -128,6 +144,9 @@ async function saveOneMail(client, uid, stats) {
       textBody: textBody,
       htmlBody: htmlBody,
       attachments: attachmentList,
+      extractionStatus: extractionStatus,
+      category: category,
+      ignoreReason: ignoreReason,
     };
 
     await RawMail.create(doc);
